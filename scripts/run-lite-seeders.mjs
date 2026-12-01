@@ -98,7 +98,10 @@ export const LITE_SEED_SECTIONS = [
   // Finance & Crypto
   { label: 'Crypto-Quotes', script: 'seed-crypto-quotes.mjs', seedMetaKey: 'market:crypto', intervalMs: 5 * MIN, timeoutMs: 120_000 },
   { label: 'Market-Quotes', script: 'seed-market-quotes.mjs', seedMetaKey: 'market:stocks', intervalMs: 10 * MIN, timeoutMs: 120_000 },
-  { label: 'Commodity-Quotes', script: 'seed-commodity-quotes.mjs', seedMetaKey: 'market:commodities', intervalMs: 10 * MIN, timeoutMs: 120_000 },
+  // Gated on gold-extended, which only this script writes: the AIS relay also
+  // refreshes seed-meta:market:commodities, so gating on that key skipped this
+  // section forever and left the Gold connector empty.
+  { label: 'Commodity-Quotes', script: 'seed-commodity-quotes.mjs', seedMetaKey: 'market:gold-extended', intervalMs: 10 * MIN, timeoutMs: 120_000 },
   // The credit-spread indicator reads the FRED series keys (BAMLH0A0HYM2, BAMLC0A0CM); fear & greed reads them too.
   { label: 'FRED-Rates', script: 'seed-fred-rates.mjs', seedMetaKey: 'economic:fred-rates', intervalMs: 60 * MIN, timeoutMs: 300_000 },
   { label: 'US-Treasury-Par-Yield', script: 'seed-us-treasury-par-yield.mjs', seedMetaKey: 'economic:us-treasury-par-yield', intervalMs: DAY, timeoutMs: 180_000 },
