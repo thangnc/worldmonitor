@@ -7,7 +7,7 @@ Claude Code is the only supported coding agent for this repository. This file is
 | Path | What it does |
 |---|---|
 | `.claude/rules/` | Path-scoped rules. Each loads only when Claude works on matching files: edge API, seeders, proto, browser, tests, CI, docs. Keep them short and link to the canonical docs. |
-| `.claude/skills/` | Engineering skills: `verify-worldmonitor` (browser proof), `sentry-triage`, `learn` (`/learn`: record a lesson in the engineering knowledge base), and `ship` (user-invoked `/ship`: deliver a worktree's change as a PR on this fork). |
+| `.claude/skills/` | Engineering skills: `verify-worldmonitor` (browser proof), `sentry-triage`, `learn` (`/learn`: record a lesson in the engineering knowledge base), and `open-pr` (user-invoked `/open-pr`: deliver a worktree's change as a PR on this fork). |
 | `.claude/agents/` | Subagents: `edge-contract-reviewer` (repo contract review of a diff). |
 | `.claude/hooks/` + `.claude/settings.json` | Block hand edits to `packages/contracts/generated/`, `packages/contracts/openapi/`, the generated `docs/engineering/*/INDEX.md` files, and `package-lock.json`; Biome-lint each edited JS/TS file. |
 | `CLAUDE.local.md`, `.claude/settings.local.json` | Personal overrides. Git ignores them. |
@@ -170,7 +170,7 @@ The browser import direction is `types -> config -> services -> lite` (`packages
 
 - For browser behavior, invoke the `verify-worldmonitor` skill. Start with an existing strict feature test. Use manual driving for the interaction being changed.
 - For Sentry events, invoke the `sentry-triage` skill. Its default is read-only triage.
-- To deliver a change from a worktree, the user runs `/ship`. It verifies, commits signed, pushes `<type>/<slug>`, opens the PR on `thangnc/worldmonitor`, and watches CI. It never merges or deploys on its own.
+- To deliver a change from a worktree, the user runs `/open-pr`. It verifies, commits signed, pushes `<type>/<slug>`, opens the PR on `thangnc/worldmonitor`, and watches CI. It never merges or deploys on its own.
 - After changing `api/`, `packages/server/`, `scripts/seed-*`, or `packages/client/services/`, run the `edge-contract-reviewer` subagent on the diff before opening a PR.
 - Before changing an area, check the [engineering knowledge base](docs/engineering/README.md). Grep [solutions/INDEX.md](docs/engineering/solutions/INDEX.md) for the area, symbol, or symptom: it lists every lesson by the area where the fix lives. [plans/INDEX.md](docs/engineering/plans/INDEX.md) shows which plans shipped. Use [CONCEPTS.md](CONCEPTS.md) for shared terms and [design philosophy](docs/engineering/architecture/design-philosophy.md) for design decisions.
 - When a session teaches a durable repo convention or exposes a trap, record it with the `learn` skill (`/learn`): a lesson in `docs/engineering/solutions/`, a line in the matching `.claude/rules/` file, or a term in CONCEPTS.md. Personal memory is not enough.

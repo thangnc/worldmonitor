@@ -1,5 +1,5 @@
 ---
-name: ship
+name: open-pr
 description: Finish the task in the current worktree. Verify, make a signed commit, push as <type>/<slug> to the fork, open a PR against the fork's main, and watch CI. Merges and worktree removal happen only when the user asks.
 argument-hint: "[optional notes for the PR description]"
 disable-model-invocation: true
@@ -7,7 +7,7 @@ metadata:
   internal: true
 ---
 
-# ship
+# open-pr
 
 Ship the current worktree's change. Notes from the user: **$ARGUMENTS**
 
