@@ -61,4 +61,4 @@ Fix what the test reports. Never hand-edit an `INDEX.md`; a hook blocks it.
 
 ## 6. Hand back
 
-Report the file you wrote or updated, its area and category, and any rule or CONCEPTS.md line you added. Commit it with the change it documents when that change is still open; otherwise leave it for the user to ship with `/ship`.
+Report the file you wrote or updated, its area and category, and any rule or CONCEPTS.md line you added. Commit it with the change it documents when that change is still open; otherwise leave it for the user to ship with `/open-pr`.

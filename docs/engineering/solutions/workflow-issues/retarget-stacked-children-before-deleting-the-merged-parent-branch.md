@@ -9,9 +9,9 @@ tags:
   - retarget
   - branch-deletion
   - orphaned-stacked-merge-monitor
-  - ship
+  - open-pr
 severity: medium
-module: .claude/skills/ship/SKILL.md (merge cleanup), scripts/check-stacked-merge.mjs
+module: .claude/skills/open-pr/SKILL.md (merge cleanup), scripts/check-stacked-merge.mjs
 symptoms:
   - A stacked child PR shows "closed" seconds after its parent's branch was deleted, with a base_ref_deleted event right before it
   - "github-actions comment on the child: \"this PR closed after its base branch `<branch>` was deleted. GitHub may have closed it instead of retargeting it.\""
@@ -24,7 +24,7 @@ root_cause: race between a manual branch delete and the monitor's retarget
 ## Problem
 
 A stack was merged in order: #16, then #17 (based on #16's branch `docs/engineering-kb`), then #18
-(based on #17's branch). #16 merged at 11:20:40. Following `/ship` step 8, the branch was deleted by
+(based on #17's branch). #16 merged at 11:20:40. Following `/ship` (now `/open-pr`) step 8, the branch was deleted by
 hand 16 seconds later with `git push origin --delete docs/engineering-kb`. GitHub closed #17 in the
 same second instead of moving it to `main`.
 
@@ -80,7 +80,7 @@ changing what it diffs against.
 
 ## Prevention
 
-- `/ship` step 8 lists open children of the branch and retargets them before `git push origin --delete`.
+- `/open-pr` step 8 lists open children of the branch and retargets them before `git push origin --delete`.
 - Deleting the branch through `gh pr merge --delete-branch` or the PR page has not been shown to avoid the close. Retarget first either way.
 - After retargeting, bring the child's CI up to date before merging it (see the companion lesson).
 
